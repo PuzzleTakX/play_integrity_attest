@@ -1,5 +1,6 @@
 ## 0.0.1
 
+* Provide English documentation, example UI and status messages throughout.
 * Publish under the name `play_integrity_attest` with Android namespace `dev.playintegrity.attest`.
 * Add an Android classic Play Integrity token API through generated Pigeon channels.
 * Validate server-issued, unpadded base64url nonces and expose typed platform errors.

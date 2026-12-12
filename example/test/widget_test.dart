@@ -24,17 +24,20 @@ void main() {
     await tester.pumpWidget(const MyApp());
 
     expect(find.byType(TextFormField), findsNWidgets(2));
-    expect(find.text('آدرس سرور'), findsOneWidget);
+    expect(find.text('Server URL'), findsOneWidget);
     expect(find.text('Cloud project number'), findsOneWidget);
     for (final field in tester.widgetList<TextFormField>(
       find.byType(TextFormField),
     )) {
       expect(field.controller!.text, isEmpty);
     }
-    await tester.tap(find.widgetWithText(FilledButton, 'بررسی دستگاه'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Check device'));
     await tester.pump();
-    expect(find.text('آدرس معتبر http یا https وارد کنید.'), findsOneWidget);
-    expect(find.text('شمارهٔ پروژه باید عدد مثبت باشد.'), findsOneWidget);
+    expect(find.text('Enter a valid HTTP or HTTPS URL.'), findsOneWidget);
+    expect(
+      find.text('The project number must be a positive integer.'),
+      findsOneWidget,
+    );
   });
 
   for (final accepted in [true, false]) {
@@ -73,7 +76,7 @@ void main() {
       final inputs = find.byType(TextFormField);
       await tester.enterText(inputs.at(0), 'https://test.invalid');
       await tester.enterText(inputs.at(1), '123456789012');
-      await tester.tap(find.widgetWithText(FilledButton, 'بررسی دستگاه'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Check device'));
       await tester.pumpAndSettle();
       expect(requests, ['GET /nonce', 'POST /verify']);
       expect(

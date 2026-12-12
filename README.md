@@ -4,18 +4,18 @@ Android-only Flutter plugin for **classic Google Play Integrity** requests with 
 server-issued nonce. Returns an opaque token through a typed Pigeon bridge.
 The server sample verifies it with Google and applies an explicit device policy.
 
-**Status:** 0.0.1, local implementation; not yet published or validated against a
-real Play-installed application. Package: `play_integrity_attest`; Android namespace:
+**Version:** 0.0.1. Real-device validation with a Play-installed application is
+still required. Package: `play_integrity_attest`; Android namespace:
 `dev.playintegrity.attest`. License: MIT.
 
 Repository: https://github.com/PuzzleTakX/play_integrity_attest
 
-## نصب و استفاده / Installation and usage
+## Installation and usage
 
 Requirements: Flutter 3.50+, Dart 3.14+, Android API 24+, official Google Play Store
 and Google Play services, Internet access. The plugin keeps the template minSdk 24.
 
-After publication, add this dependency to your app:
+Add this dependency to your app:
 
 ```yaml
 dependencies:
@@ -44,17 +44,16 @@ and [server instructions](server_example/README.md). Never ship a service-accoun
 JSON key in Flutter assets or place it in this repository. A cloud project **number**
 is public configuration, not the service-account key or project ID.
 
-## توضیح فارسی
+## Token requests and validation
 
-این پلاگین فقط توکن می‌گیرد؛ واقعی بودن دستگاه را داخل اپ اعلام نمی‌کند.
-اپ nonce تازه را از سرور می‌گیرد، آن را به Google Play می‌دهد و توکن دریافتی را
-برای تأیید به سرور می‌فرستد. تصمیم داخل اپ قابل دستکاری است؛ عملیات حساس باید
-فقط پس از تأیید در همان سرور مجاز شود. هیچ تشخیصی تضمین صددرصد ندارد.
+This plugin requests tokens; it does not decide whether a device is trustworthy.
+Client-side decisions can be bypassed. Authorize sensitive operations only on
+your backend after verification. No attestation system provides a 100% guarantee.
 
-nonce باید base64url بدون `=`، فاصله یا خط جدید، بین ۱۶ تا ۵۰۰ کاراکتر و با حداقل
-۱۶ بایت دادهٔ رمزگشایی‌شده باشد. مقدار صادرشده توسط سرور نمونه ۳۲ بایت تصادفی است.
-ورودی نامعتبر `ArgumentError` می‌دهد؛ خطای اندروید به `PlayIntegrityException`
-با `code` و `message` تبدیل می‌شود. در هر تلاش دوباره، nonce تازه دریافت کنید.
+The nonce must be canonical, unpadded base64url with no whitespace, between 16 and
+500 characters, encoding at least 16 bytes. The sample server generates 32 random
+bytes per challenge. Invalid inputs throw `ArgumentError`; Android failures become
+`PlayIntegrityException` with `code` and `message`. Obtain a fresh nonce for retries.
 
 ## Google Cloud / Play Console setup
 
@@ -73,10 +72,9 @@ nonce باید base64url بدون `=`، فاصله یا خط جدید، بین �
 6. Confirm an accepted physical-device result, then exercise rejected virtual-device
    and untrusted-device cases. Check quota and API/network configuration for failures.
 
-در Cloud، API را فعال کنید و همان پروژه را در App integrity پلی کنسول لینک کنید.
-کلید فقط روی سرور و مسیرش در متغیر محیطی قرار می‌گیرد. برای تست پذیرش واقعی، اپ
-امضاشده را از Internal testing نصب کنید؛ `flutter run` یا APK نصب‌شده با adb
-جایگزین تست نصب از Play نیست. ساخت debug فقط صحت کامپایل و جریان برنامه را می‌سنجد.
+Keep the key on your backend only. A `flutter run` or adb-installed debug build
+does not replace testing a signed application installed through Google Play.
+A debug build verifies compilation and the application flow only.
 
 ## Server policy and limitations
 
@@ -106,9 +104,9 @@ specific user/session/action. HTTPS and server-side authorization are required.
 Returning `{ok:true}` to the UI alone does not secure another endpoint.
 Keep outbound access to `playintegrity.googleapis.com` and Google's OAuth endpoints.
 
-سرور نمونه برای آموزش است: Map با ری‌استارت پاک می‌شود و بین پردازه‌ها مشترک نیست.
-در محصول واقعی Redis، محدودیت درخواست و اتصال nonce به کاربر و عملیات لازم است.
-رد شدن می‌تواند از روت، مشکل سرویس یا نصب ناشناخته باشد؛ فقط به معنی امولاتور نیست.
+The sample is educational: its Map is cleared on restart and is not shared across
+processes. A failed check can reflect rooting, a service issue or an unknown app
+build; it should not automatically be presented as an emulator diagnosis.
 
 ## Errors
 

@@ -10,6 +10,6 @@ void main() {
   testWidgets('verification form opens', (tester) async {
     await tester.pumpWidget(const MyApp());
     expect(find.text('Cloud project number'), findsOneWidget);
-    expect(find.text('بررسی دستگاه'), findsNWidgets(2));
+    expect(find.text('Check device'), findsNWidgets(2));
   });
 }

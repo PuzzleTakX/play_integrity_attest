@@ -35,7 +35,7 @@ class _IntegrityPageState extends State<IntegrityPage> {
   final _project = TextEditingController();
   late final http.Client _client = widget.client ?? http.Client();
   bool _busy = false;
-  String _status = 'آدرس سرور و شمارهٔ پروژه را وارد کنید.';
+  String _status = 'Enter your server URL and Cloud project number.';
 
   @override
   void dispose() {
@@ -74,24 +74,24 @@ class _IntegrityPageState extends State<IntegrityPage> {
     final project = int.parse(_project.text.trim());
     setState(() {
       _busy = true;
-      _status = 'دریافت nonce از سرور…';
+      _status = 'Requesting a nonce from the server...';
     });
     try {
       final challengeResponse = await _client
           .get(Uri.parse('$base/nonce'))
           .timeout(const Duration(seconds: 30));
       if (challengeResponse.statusCode != 200) {
-        _show('خطای دریافت nonce از سرور (${challengeResponse.statusCode}).');
+        _show('Server nonce request failed (${challengeResponse.statusCode}).');
         return;
       }
       final nonce = _readJson(challengeResponse)['nonce'];
       if (nonce is! String) throw const FormatException();
-      _show('دریافت توکن از Google Play…');
+      _show('Requesting a token from Google Play...');
       final token = await PlayIntegrity.requestIntegrityToken(
         nonce: nonce,
         cloudProjectNumber: project,
       ).timeout(const Duration(minutes: 1));
-      _show('تأیید توکن در سرور…');
+      _show('Verifying the token on the server...');
       final response = await _client
           .post(
             Uri.parse('$base/verify'),
@@ -101,7 +101,7 @@ class _IntegrityPageState extends State<IntegrityPage> {
           .timeout(const Duration(seconds: 45));
       final result = _readJson(response);
       if (response.statusCode == 200 && result['ok'] == true) {
-        _show('ok: true — دستگاه طبق سیاست سرور پذیرفته شد.');
+        _show('ok: true — Device accepted by the server policy.');
       } else {
         // Only display a bounded reason code, never a response payload or token.
         final reason = result['reason'];
@@ -112,17 +112,19 @@ class _IntegrityPageState extends State<IntegrityPage> {
         _show('ok: false — reason: $safeReason (${response.statusCode})');
       }
     } on PlayIntegrityException catch (error) {
-      _show('خطای Play Integrity: ${error.code}');
+      _show('Play Integrity error: ${error.code}');
     } on TimeoutException {
-      _show('زمان انتظار تمام شد؛ دوباره بررسی کنید تا nonce تازه دریافت شود.');
+      _show('Request timed out. Try again to obtain a fresh nonce.');
     } on ArgumentError {
-      _show('nonce یا شمارهٔ پروژه معتبر نیست.');
+      _show('The nonce or Cloud project number is invalid.');
     } on FormatException {
-      _show('پاسخ سرور JSON معتبر با ساختار مورد انتظار نیست.');
+      _show('The server returned an invalid or unexpected JSON response.');
     } on http.ClientException {
-      _show('ارتباط با سرور برقرار نشد؛ آدرس و اینترنت را بررسی کنید.');
+      _show('Cannot reach the server. Check the URL and your connection.');
     } catch (_) {
-      _show('بررسی انجام نشد؛ تنظیمات سرور و Google Play را بررسی کنید.');
+      _show(
+        'Verification failed. Check your server and Google Play configuration.',
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -143,14 +145,14 @@ class _IntegrityPageState extends State<IntegrityPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const Text(
-                    'بررسی دستگاه',
-                    textDirection: TextDirection.rtl,
+                    'Check device',
+                    textDirection: TextDirection.ltr,
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 12),
                   const Text(
-                    'نتیجهٔ معتبر را با نصب نسخهٔ تست از Google Play بررسی کنید.',
-                    textDirection: TextDirection.rtl,
+                    'Test real verdicts using a build installed through Google Play.',
+                    textDirection: TextDirection.ltr,
                   ),
                   const SizedBox(height: 24),
                   TextFormField(
@@ -159,12 +161,12 @@ class _IntegrityPageState extends State<IntegrityPage> {
                     keyboardType: TextInputType.url,
                     autocorrect: false,
                     decoration: const InputDecoration(
-                      labelText: 'آدرس سرور',
-                      helperText: 'HTTPS برای استفادهٔ واقعی',
+                      labelText: 'Server URL',
+                      helperText: 'Use HTTPS in production',
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) => _serverUri(value ?? '') == null
-                        ? 'آدرس معتبر http یا https وارد کنید.'
+                        ? 'Enter a valid HTTP or HTTPS URL.'
                         : null,
                   ),
                   const SizedBox(height: 20),
@@ -178,13 +180,13 @@ class _IntegrityPageState extends State<IntegrityPage> {
                     ),
                     validator: (value) =>
                         (int.tryParse(value?.trim() ?? '') ?? 0) <= 0
-                        ? 'شمارهٔ پروژه باید عدد مثبت باشد.'
+                        ? 'The project number must be a positive integer.'
                         : null,
                   ),
                   const SizedBox(height: 24),
                   FilledButton(
                     onPressed: _busy ? null : _check,
-                    child: const Text('بررسی دستگاه'),
+                    child: const Text('Check device'),
                   ),
                   if (_busy) ...[
                     const SizedBox(height: 16),
@@ -195,7 +197,7 @@ class _IntegrityPageState extends State<IntegrityPage> {
                     liveRegion: true,
                     child: SelectableText(
                       _status,
-                      textDirection: TextDirection.rtl,
+                      textDirection: TextDirection.ltr,
                     ),
                   ),
                 ],

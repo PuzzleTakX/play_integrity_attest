@@ -1,4 +1,4 @@
-# Sample verification server / سرور نمونه
+# Sample verification server
 
 Node.js 22+ (a maintained LTS release is recommended), Express and googleapis.
 No credentials are included. `npm test` uses a fake Google decoder and real local
@@ -110,7 +110,7 @@ it is not a request rate limit. Enforce sensitive operations on the server after
 verification; trusting a UI success flag is bypassable. This sample does not
 check Play account licensing or pin an explicit certificate digest/version.
 
-این نمونه لاگ توکن یا payload ندارد. کلید را در اپ قرار ندهید و محتوایش را در چت
-نفرستید. `.env` و JSONهای کلید نادیده گرفته می‌شوند؛ کلید را همیشه خارج از پروژه
-نگه دارید. نتیجهٔ `npm test` فقط منطق سرور را می‌سنجد؛ تست نهایی نیازمند تنظیمات
-واقعی Cloud/Play و نسخهٔ نصب‌شده از Play است.
+The sample never logs tokens or decoded payloads. Never embed credentials in the
+app or share their contents. Environment files and credential JSON files are
+ignored; always store keys outside the repository. Tests verify server logic only.
+End-to-end validation requires real Cloud/Play configuration and a Play-installed app.

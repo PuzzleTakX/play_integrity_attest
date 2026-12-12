@@ -8,6 +8,6 @@ and displays only the server's `ok`/`reason` result.
 Debug builds permit local HTTP via the debug-only manifest. Release builds require
 HTTPS. No server address, project number, key or token is hardcoded or persisted.
 
-برای تست پذیرش معتبر، applicationId و امضای انتشار را تنظیم کنید و نسخه را از
-Google Play Internal testing روی گوشی واقعی نصب کنید. `flutter run` فقط برای
-تست رابط و عیب‌یابی است. راهنمای کامل در [README اصلی](../README.md) است.
+For real acceptance testing, configure your application ID and release signing,
+then install the build from Google Play Internal testing on a physical device.
+Use `flutter run` for UI testing and debugging only. See the [main README](../README.md).
