@@ -1,6 +1,6 @@
 name: play_integrity_attest
 description: "Android classic Google Play Integrity tokens through a typed Pigeon API, with a Flutter example and a Node.js server verification sample."
-version: 0.0.1
+version: 0.0.2
 homepage: https://github.com/PuzzleTakX/play_integrity_attest
 repository: https://github.com/PuzzleTakX/play_integrity_attest
 issue_tracker: https://github.com/PuzzleTakX/play_integrity_attest/issues

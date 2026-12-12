@@ -1,3 +1,10 @@
+## 0.0.2
+
+* Expand the README with live pub.dev version, points and likes badges.
+* Document Flutter, Dart, Android and backend compatibility and platform support.
+* Add a public API reference, installation command and navigation links.
+* No runtime API or behavior changes.
+
 ## 0.0.1
 
 * Provide English documentation, example UI and status messages throughout.

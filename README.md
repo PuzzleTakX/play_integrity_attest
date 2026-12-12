@@ -1,25 +1,97 @@
 # play_integrity_attest
 
+[![pub package](https://img.shields.io/pub/v/play_integrity_attest?label=pub.dev)](https://pub.dev/packages/play_integrity_attest)
+[![pub points](https://img.shields.io/pub/points/play_integrity_attest)](https://pub.dev/packages/play_integrity_attest/score)
+[![pub likes](https://img.shields.io/pub/likes/play_integrity_attest)](https://pub.dev/packages/play_integrity_attest)
+[![Android](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](#platform-support)
+[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.50.0-02569B?logo=flutter)](#compatibility)
+[![Dart](https://img.shields.io/badge/Dart-%3E%3D3.14.0%20%3C4.0.0-0175C2?logo=dart)](#compatibility)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/PuzzleTakX/play_integrity_attest/blob/main/LICENSE)
+
 Android-only Flutter plugin for **classic Google Play Integrity** requests with a
 server-issued nonce. Returns an opaque token through a typed Pigeon bridge.
 The server sample verifies it with Google and applies an explicit device policy.
 
-**Version:** 0.0.1. Real-device validation with a Play-installed application is
-still required. Package: `play_integrity_attest`; Android namespace:
-`dev.playintegrity.attest`. License: MIT.
+Real-device validation with a Play-installed application is still required.
+The live badges above reflect pub.dev data; scores may be unavailable until its
+automated analysis completes. No score, endorsement or certification is claimed.
 
-Repository: https://github.com/PuzzleTakX/play_integrity_attest
+[Package](https://pub.dev/packages/play_integrity_attest) ·
+[API reference](https://pub.dev/documentation/play_integrity_attest/latest/) ·
+[Source](https://github.com/PuzzleTakX/play_integrity_attest) ·
+[Issues](https://github.com/PuzzleTakX/play_integrity_attest/issues) ·
+[Changelog](https://pub.dev/packages/play_integrity_attest/changelog)
+
+## Features
+
+- Classic integrity-token requests with a server-issued, single-use nonce.
+- A small static Dart API backed by generated Pigeon channels and Kotlin.
+- Local nonce validation and readable native error codes.
+- An example app with configurable server URL and Cloud project number.
+- A Node.js verification example with replay protection and a physical-device policy.
+
+## Compatibility
+
+| Component | Requirement / configuration |
+| --- | --- |
+| Package release | `0.0.2` |
+| Flutter | `>=3.50.0`; verified locally with `3.50.1` |
+| Dart | `>=3.14.0 <4.0.0`; verified locally with `3.14.0` |
+| Android | API 24+ (Android 7.0+); plugin `minSdk = 24` |
+| Android compile SDK | 36 in the plugin |
+| JVM bytecode target | Java 17 |
+| Google Play Integrity library | `com.google.android.play:integrity:1.6.0` |
+| Request type | Classic API with nonce; Standard API is not implemented |
+| Device services | Official Google Play Store and Google Play services; Internet required |
+| Sample backend | Node.js 22+, Express and googleapis |
+| Android namespace | `dev.playintegrity.attest` |
+| License | MIT |
+
+The SDK requirements above match this release's `pubspec.yaml`. Older Flutter or
+Dart versions are not supported by this release. The namespace identifies the
+plugin; backend `PACKAGE_NAME` must identify your **application** instead.
+
+## Platform support
+
+| Platform | Supported |
+| --- | --- |
+| Android | Yes, API 24+ with the required Google services |
+| iOS / iPadOS | No |
+| Web | No |
+| Windows | No |
+| macOS | No |
+| Linux | No |
+
+Importing the Dart library does not add native implementations for other
+platforms. Call the token API from supported Android applications only.
+
+## Contents
+
+- [Installation and usage](#installation-and-usage)
+- [Public API](#public-api)
+- [Token requests and validation](#token-requests-and-validation)
+- [Google Cloud / Play Console setup](#google-cloud--play-console-setup)
+- [Server policy and limitations](#server-policy-and-limitations)
+- [Errors](#errors)
+- [Example networking](#example-networking)
+- [Development](#development)
 
 ## Installation and usage
 
 Requirements: Flutter 3.50+, Dart 3.14+, Android API 24+, official Google Play Store
 and Google Play services, Internet access. The plugin keeps the template minSdk 24.
 
-Add this dependency to your app:
+Install from your application's directory:
+
+```sh
+flutter pub add play_integrity_attest
+```
+
+Or add this dependency to your app:
 
 ```yaml
 dependencies:
-  play_integrity_attest: ^0.0.1
+  play_integrity_attest: ^0.0.2
 ```
 
 ```dart
@@ -43,6 +115,28 @@ Get a fresh nonce from `GET /nonce`, request a token, then send only
 and [server instructions](server_example/README.md). Never ship a service-account
 JSON key in Flutter assets or place it in this repository. A cloud project **number**
 is public configuration, not the service-account key or project ID.
+
+## Public API
+
+```dart
+Future<String> PlayIntegrity.requestIntegrityToken({
+  required String nonce,
+  required int cloudProjectNumber,
+});
+```
+
+| Value | Meaning |
+| --- | --- |
+| `nonce` | A fresh server-issued challenge, encoded as unpadded base64url |
+| `cloudProjectNumber` | The positive numeric ID of the linked Google Cloud project |
+| Returned `String` | Opaque integrity token to send to your backend; never a local verdict |
+| `ArgumentError` | Invalid nonce or non-positive project number |
+| `PlayIntegrityException` | Native/transport failure with `String code` and nullable `String message` |
+
+The example's complete flow is `GET /nonce` → request token on Android →
+`POST /verify` with `{"token": token}` → display the backend's `ok`/`reason`.
+See the [server setup guide](https://github.com/PuzzleTakX/play_integrity_attest/tree/main/server_example)
+for credentials, Ubuntu commands, pm2, HTTPS and response codes.
 
 ## Token requests and validation
 
