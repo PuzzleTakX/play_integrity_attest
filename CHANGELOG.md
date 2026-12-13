@@ -1,3 +1,12 @@
+## 0.0.4
+
+* Lower consumer requirements to Flutter 3.24.0 and Dart 3.5.0.
+* Allow meta 1.15.0 to support the dependency versions pinned by older Flutter SDKs.
+* Use Android build configuration compatible with AGP 8.3.2 / Kotlin 1.9.24.
+* Use compileSdk 34 in the plugin for older Android build tool compatibility.
+* Keep Android minSdk 24 and the existing generated Pigeon bridge.
+* Document the separate modern toolchain requirements for maintainers and the example.
+
 ## 0.0.3
 
 * Clarify that integrity verdicts are one signal in a broader anti-abuse strategy.

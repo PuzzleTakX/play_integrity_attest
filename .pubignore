@@ -1,5 +1,6 @@
 # Keep development planning out of the published package.
 docs/
+.compat/
 # Credentials and local dependencies must never enter a pub archive.
 **/.env
 **/.env.*

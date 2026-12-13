@@ -1,5 +1,8 @@
 # Play Integrity example
 
+This repository example uses Flutter 3.50+ / Dart 3.14+ for its UI dependency.
+Consuming apps can use the plugin itself with Flutter 3.24+ / Dart 3.5+.
+
 Run `flutter pub get`, then `flutter run` for a UI/debug smoke test.
 Enter your backend base URL and linked numeric Cloud project number in the UI.
 The example fetches `/nonce`, obtains a classic token, posts `{token}` to `/verify`

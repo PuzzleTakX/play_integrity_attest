@@ -4,8 +4,8 @@
 [![pub points](https://img.shields.io/pub/points/play_integrity_attest)](https://pub.dev/packages/play_integrity_attest/score)
 [![pub likes](https://img.shields.io/pub/likes/play_integrity_attest)](https://pub.dev/packages/play_integrity_attest)
 [![Android](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](#platform-support)
-[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.50.0-02569B?logo=flutter)](#compatibility)
-[![Dart](https://img.shields.io/badge/Dart-%3E%3D3.14.0%20%3C4.0.0-0175C2?logo=dart)](#compatibility)
+[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.24.0-02569B?logo=flutter)](#compatibility)
+[![Dart](https://img.shields.io/badge/Dart-%3E%3D3.5.0%20%3C4.0.0-0175C2?logo=dart)](#compatibility)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/PuzzleTakX/play_integrity_attest/blob/main/LICENSE)
 
 Android-only Flutter plugin for **classic Google Play Integrity** requests with a
@@ -34,12 +34,13 @@ automated analysis completes. No score, endorsement or certification is claimed.
 
 | Component | Requirement / configuration |
 | --- | --- |
-| Package release | `0.0.3` |
-| Flutter | `>=3.50.0`; verified locally with `3.50.1` |
-| Dart | `>=3.14.0 <4.0.0`; verified locally with `3.14.0` |
+| Package release | `0.0.4` |
+| Flutter (consuming apps) | `>=3.24.0` |
+| Dart (consuming apps) | `>=3.5.0 <4.0.0` |
 | Android | API 24+ (Android 7.0+); plugin `minSdk = 24` |
-| Android compile SDK | 36 in the plugin |
+| Android compile SDK | 34 in the plugin; consuming apps may use a newer SDK |
 | JVM bytecode target | Java 17 |
+| Android build tools | AGP 8.3.2+; Gradle/JDK versions must match your selected AGP |
 | Google Play Integrity library | `com.google.android.play:integrity:1.6.0` |
 | Request type | Classic API with nonce; Standard API is not implemented |
 | Device services | Official Google Play Store and Google Play services; Internet required |
@@ -50,6 +51,17 @@ automated analysis completes. No score, endorsement or certification is claimed.
 The SDK requirements above match this release's `pubspec.yaml`. Older Flutter or
 Dart versions are not supported by this release. The namespace identifies the
 plugin; backend `PACKAGE_NAME` must identify your **application** instead.
+
+Verified compatibility for this release:
+
+| Toolchain | Checks completed |
+| --- | --- |
+| Flutter 3.24.0 / Dart 3.5.0 | Consumer dependency resolution, analysis, four API tests and Android debug APK build |
+| AGP 8.3.2 / Gradle 8.4 / Kotlin 1.9.24 / JDK 17 | Used for the Flutter 3.24 consumer APK |
+| Flutter 3.50.1 / Dart 3.14.0 | Package analysis, four API tests, three example tests and Android debug APK build |
+| Current example Android toolchain | Two Kotlin unit tests passed |
+
+These are compilation and automated test checks, not real-device attestation.
 
 ## Platform support
 
@@ -78,7 +90,7 @@ platforms. Call the token API from supported Android applications only.
 
 ## Installation and usage
 
-Requirements: Flutter 3.50+, Dart 3.14+, Android API 24+, official Google Play Store
+Requirements: Flutter 3.24+, Dart 3.5+, Android API 24+, official Google Play Store
 and Google Play services, Internet access. The plugin keeps the template minSdk 24.
 
 Install from your application's directory:
@@ -91,7 +103,7 @@ Or add this dependency to your app:
 
 ```yaml
 dependencies:
-  play_integrity_attest: ^0.0.3
+  play_integrity_attest: ^0.0.4
 ```
 
 ```dart
@@ -236,6 +248,18 @@ must use HTTPS. Use a server address reachable from the phone; `localhost` on a
 phone means the phone itself. The UI displays only status/reason codes, never tokens.
 
 ## Development
+
+The consumer SDK minimum is separate from the maintainer toolchain. Pigeon 30.0.4
+is a **development-only** dependency and needs Dart 3.12+ to regenerate channels;
+consuming apps use the checked-in generated files and do not install Pigeon.
+The repository's example uses `material_ui` and retains Dart 3.14 / Flutter 3.50
+requirements. Use Flutter 3.50.1 / Dart 3.14 for the development commands below.
+
+For older consuming applications, update Android build tools when necessary:
+use at least AGP 8.3.2 with Gradle 8.4 and JDK 17, install Android SDK 34, and set
+the app's `compileSdk` to at least 34 and `minSdk` to at least 24. Newer AGP releases may
+require a newer Gradle/JDK combination. Lowering the Flutter requirement does not
+remove these native build requirements.
 
 PowerShell, from the package root:
 
