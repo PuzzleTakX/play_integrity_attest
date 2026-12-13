@@ -1,3 +1,9 @@
+## 0.0.3
+
+* Clarify that integrity verdicts are one signal in a broader anti-abuse strategy.
+* Link to Google's security considerations and describe complementary controls.
+* Documentation-only release; no runtime API or behavior changes.
+
 ## 0.0.2
 
 * Expand the README with live pub.dev version, points and likes badges.

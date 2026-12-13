@@ -34,7 +34,7 @@ automated analysis completes. No score, endorsement or certification is claimed.
 
 | Component | Requirement / configuration |
 | --- | --- |
-| Package release | `0.0.2` |
+| Package release | `0.0.3` |
 | Flutter | `>=3.50.0`; verified locally with `3.50.1` |
 | Dart | `>=3.14.0 <4.0.0`; verified locally with `3.14.0` |
 | Android | API 24+ (Android 7.0+); plugin `minSdk = 24` |
@@ -91,7 +91,7 @@ Or add this dependency to your app:
 
 ```yaml
 dependencies:
-  play_integrity_attest: ^0.0.2
+  play_integrity_attest: ^0.0.3
 ```
 
 ```dart
@@ -143,6 +143,11 @@ for credentials, Ubuntu commands, pm2, HTTPS and response codes.
 This plugin requests tokens; it does not decide whether a device is trustworthy.
 Client-side decisions can be bypassed. Authorize sensitive operations only on
 your backend after verification. No attestation system provides a 100% guarantee.
+
+Treat an integrity verdict as one security signal within a broader anti-abuse
+strategy, alongside authentication, authorization, rate limiting and appropriate
+application-specific risk signals. Do not use Play Integrity as your only security
+control. See Google's [security considerations](https://developer.android.com/google/play/integrity/overview#security-considerations).
 
 The nonce must be canonical, unpadded base64url with no whitespace, between 16 and
 500 characters, encoding at least 16 bytes. The sample server generates 32 random
